@@ -42,11 +42,11 @@ parseDateTime = undefined
 
 -- Exercise 2
 run :: Parser a b -> [a] -> Maybe b
-run = undefined
+run parser string = fst <$> find (\(_, rest) -> null rest) (parse parser string)
 
 -- Exercise 3
 printDateTime :: DateTime -> String
-printDateTime = undefined
+printDateTime (DateTime (Date (Year year) (Month month) (Day day)) (Time (Hour hour) (Minute minute) (Second second)) utc) = show (runYear year) ++ show (runMonth month) ++ show (runDay day) ++ "T" ++ show (runHour hour) ++ show (runMinute minute) ++ show (runSecond second) ++ if utc then "Z" else ""
 
 -- Exercise 4
 parsePrint :: [Char] -> Maybe String
