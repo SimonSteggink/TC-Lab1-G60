@@ -40,6 +40,30 @@ newtype Second = Second {runSecond :: Int} deriving (Eq, Ord, Show)
 parseDateTime :: Parser Char DateTime
 parseDateTime = undefined
 
+parseDate :: Parser Char Date
+parseDate = undefined
+
+parseYear :: Parser Char Year
+parseYear = undefined
+
+parseMonth :: Parser Char Month
+parseMonth = undefined
+
+parseDay :: Parser Char Day
+parseDay = undefined
+
+parseTime :: Parser Char Time
+parseTime = undefined
+
+parseHour :: Parser Char Hour
+parseHour = undefined
+
+parseMinute :: Parser Char Minute
+parseMinute = undefined
+
+parseSecond :: Parser Char Second
+parseSecond = undefined
+
 -- Exercise 2
 run :: Parser a b -> [a] -> Maybe b
 run = undefined
