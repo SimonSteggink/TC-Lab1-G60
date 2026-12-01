@@ -37,32 +37,35 @@ newtype Minute = Minute {runMinute :: Int} deriving (Eq, Ord, Show)
 newtype Second = Second {runSecond :: Int} deriving (Eq, Ord, Show)
 
 -- Exercise 1
+
+-- DateTime is dus: YYYYMMDDTHHMMSSZ
+
 parseDateTime :: Parser Char DateTime
-parseDateTime = undefined
+parseDateTime = DateTime <$> parseDate <*> (symbol 'T' *> parseTime) <*> (symbol 'Z' *> pure True)
 
 parseDate :: Parser Char Date
-parseDate = undefined
+parseDate = Date <$> parseYear <*> parseMonth <*> parseDay
 
 parseYear :: Parser Char Year
-parseYear = undefined
+parseYear = (\a b c d -> Year (a * 1000 + b * 100 + c * 10 + d)) <$> newdigit <*> newdigit <*> newdigit <*> newdigit
 
 parseMonth :: Parser Char Month
-parseMonth = undefined
+parseMonth = (\a b -> Month (a * 10 + b)) <$> newdigit <*> newdigit
 
 parseDay :: Parser Char Day
-parseDay = undefined
+parseDay = (\a b -> Day (a * 10 + b)) <$> newdigit <*> newdigit
 
 parseTime :: Parser Char Time
-parseTime = undefined
+parseTime = Time <$> parseHour <*> parseMinute <*> parseSecond
 
 parseHour :: Parser Char Hour
-parseHour = undefined
+parseHour = (\a b -> Hour (a * 10 + b)) <$> newdigit <*> newdigit
 
 parseMinute :: Parser Char Minute
-parseMinute = undefined
+parseMinute = (\a b -> Minute (a * 10 + b)) <$> newdigit <*> newdigit
 
 parseSecond :: Parser Char Second
-parseSecond = undefined
+parseSecond = (\a b -> Second (a * 10 + b)) <$> newdigit <*> newdigit
 
 -- Exercise 2
 run :: Parser a b -> [a] -> Maybe b
