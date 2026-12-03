@@ -70,10 +70,12 @@ parseSecond = (\a b -> Second (a * 10 + b)) <$> newdigit <*> newdigit
 -- Exercise 2
 run :: Parser a b -> [a] -> Maybe b
 run parser string = fst <$> find (\(_, rest) -> null rest) (parse parser string)
+  where find _ [] = Nothing
+        find f (x:xs) = if f x then Just x else find f xs
 
 -- Exercise 3
 printDateTime :: DateTime -> String
-printDateTime (DateTime (Date (Year year) (Month month) (Day day)) (Time (Hour hour) (Minute minute) (Second second)) utc) = show (runYear year) ++ show (runMonth month) ++ show (runDay day) ++ "T" ++ show (runHour hour) ++ show (runMinute minute) ++ show (runSecond second) ++ if utc then "Z" else ""
+printDateTime (DateTime (Date (Year year) (Month month) (Day day)) (Time (Hour hour) (Minute minute) (Second second)) utc) = show year ++ show month ++ show day ++ "T" ++ show hour ++ show minute ++ show second ++ if utc then "Z" else ""
 
 -- Exercise 4
 parsePrint :: [Char] -> Maybe String
