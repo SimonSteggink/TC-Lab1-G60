@@ -83,4 +83,9 @@ parsePrint s = fmap printDateTime (run parseDateTime s)
 
 -- Exercise 5
 checkDateTime :: DateTime -> Bool
-checkDateTime = undefined
+checkDateTime (DateTime (Date (Year y) (Month m) (Day d)) (Time (Hour h) (Minute mi) (Second s)) _) =
+  m >= 1 && m <= 12 && d >= 1 && d <= daysIn m && h < 24 && mi < 60 && s < 60
+  where
+    leap = (y `mod` 4 == 0 && y `mod` 100 /= 0) || y `mod` 400 == 0
+    daysIn 2 = if leap then 29 else 28
+    daysIn n = if n `elem` [4, 6, 9, 11] then 30 else 31
