@@ -41,7 +41,7 @@ newtype Second = Second {runSecond :: Int} deriving (Eq, Ord, Show)
 -- DateTime is dus: YYYYMMDDTHHMMSSZ
 
 parseDateTime :: Parser Char DateTime
-parseDateTime = DateTime <$> parseDate <*> (symbol 'T' *> parseTime) <*> (symbol 'Z' *> pure True)
+parseDateTime = DateTime <$> parseDate <*> (symbol 'T' *> parseTime) <*> option (True <$ symbol 'Z') False
 
 parseDate :: Parser Char Date
 parseDate = Date <$> parseYear <*> parseMonth <*> parseDay
@@ -75,7 +75,8 @@ run parser string = fst <$> find (\(_, rest) -> null rest) (parse parser string)
 
 -- Exercise 3
 printDateTime :: DateTime -> String
-printDateTime (DateTime (Date (Year year) (Month month) (Day day)) (Time (Hour hour) (Minute minute) (Second second)) utc) = show year ++ show month ++ show day ++ "T" ++ show hour ++ show minute ++ show second ++ if utc then "Z" else ""
+printDateTime (DateTime (Date (Year year) (Month month) (Day day)) (Time (Hour hour) (Minute minute) (Second second)) utc) = pad 4 year ++ pad 2 month ++ pad 2 day ++ "T" ++ pad 2 hour ++ pad 2 minute ++ pad 2 second ++ if utc then "Z" else ""
+  where pad n x = replicate (n - length (show x)) '0' ++ show x
 
 -- Exercise 4
 parsePrint :: [Char] -> Maybe String
