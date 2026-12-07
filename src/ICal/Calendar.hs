@@ -233,4 +233,29 @@ parseCalendar' s = run lexCalendar s >>= run parseCalendar
 
 -- Exercise 8
 printCalendar :: Calendar -> String
-printCalendar = undefined
+printCalendar (Calendar calProdId calVersion calEvents) =
+  stringSplitter "BEGIN:VCALENDAR"
+    ++ stringSplitter ("PRODID:" ++ calProdId)
+    ++ stringSplitter ("VERSION:" ++ calVersion)
+    ++ printEvents calEvents
+    ++ stringSplitter "END:VCALENDAR"
+
+printEvents :: [Event] -> String
+printEvents [] = []
+printEvents ((Event evUid evDtStamp evDtStart evDtEnd evSummary evDescription evLocation):rest) =
+  stringSplitter "BEGIN:VEVENT"
+    ++ stringSplitter ("UID:" ++ evUid)
+    ++ stringSplitter ("DTSTAMP:" ++ printDateTime evDtStamp)
+    ++ stringSplitter ("DTSTART:" ++ printDateTime evDtStart)
+    ++ stringSplitter ("DTEND:" ++ printDateTime evDtEnd)
+    ++ maybe "" (\s -> stringSplitter ("SUMMARY:" ++ s)) evSummary
+    ++ maybe "" (\d -> stringSplitter ("DESCRIPTION:" ++ d)) evDescription
+    ++ maybe "" (\l -> stringSplitter ("LOCATION:" ++ l)) evLocation
+    ++ stringSplitter "END:VEVENT"
+    ++ printEvents rest
+
+stringSplitter :: String -> String
+stringSplitter s = take 42 s ++ "\n" ++ continuation (drop 42 s)
+  where
+    continuation [] = []
+    continuation r  = " " ++ take 41 r ++ "\n" ++ continuation (drop 41 r)
